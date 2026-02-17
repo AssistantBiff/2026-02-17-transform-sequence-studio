@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformation Sequence Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+  <main class="app-shell">
+    <section class="intro">
+      <p class="eyebrow">Daily AI Trend Demo</p>
+      <h1>Transformation Sequence Studio</h1>
+      <p class="subtitle">Generate viral-ready AI transformation shot plans, hooks, and exportable prompt packs in under 60 seconds.</p>
+      <div class="signal">
+        <span>Signal:</span>
+        <p>High-engagement X clips around AI transformation videos and prompt-driven generation packs.</p>
+      </div>
+    </section>
+
+    <section class="panel input-panel">
+      <h2>Build Prompt Pack</h2>
+      <form id="trend-form">
+        <label>
+          Core concept
+          <textarea id="concept" rows="2" required>Street dog evolves into a neon cyber wolf guardian</textarea>
+        </label>
+
+        <div class="grid-2">
+          <label>
+            Start form
+            <input id="startForm" type="text" value="small wet street dog" required>
+          </label>
+          <label>
+            End form
+            <input id="endForm" type="text" value="towering cyber wolf with luminous armor" required>
+          </label>
+        </div>
+
+        <div class="grid-3">
+          <label>
+            Style preset
+            <select id="stylePreset">
+              <option value="grok">Grok surreal animal</option>
+              <option value="cinematic">Cinematic realism</option>
+              <option value="anime">Anime energy burst</option>
+              <option value="mythic">Mythic fantasy</option>
+            </select>
+          </label>
+          <label>
+            Emotion
+            <select id="emotion">
+              <option>Shock</option>
+              <option>Awe</option>
+              <option>Triumph</option>
+              <option>Wholesome</option>
+            </select>
+          </label>
+          <label>
+            Platform
+            <select id="platform">
+              <option>TikTok/Reels</option>
+              <option>X native video</option>
+              <option>YouTube Shorts</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-3">
+          <label>
+            Shot count
+            <input id="shots" type="number" min="4" max="10" value="6" required>
+          </label>
+          <label>
+            Duration (sec)
+            <input id="duration" type="number" min="8" max="45" value="18" required>
+          </label>
+          <label>
+            Continuity token
+            <input id="seedToken" type="text" placeholder="leave blank to auto-generate">
+          </label>
+        </div>
+
+        <label>
+          Scene setting
+          <input id="setting" type="text" value="rainy neon alley at night, reflective pavement, drifting fog">
+        </label>
+
+        <button type="submit" id="generateBtn">Generate Sequence</button>
+      </form>
+    </section>
+
+    <section class="panel output-panel" id="outputPanel">
+      <div class="output-header">
+        <h2>Prompt Pack</h2>
+        <button id="copyAllBtn" type="button">Copy All</button>
+      </div>
+      <div id="hooks" class="block"></div>
+      <div id="timeline" class="block"></div>
+      <div id="captions" class="block"></div>
+      <div id="hashtags" class="block"></div>
+      <div class="json-wrap block">
+        <h3>Export JSON</h3>
+        <textarea id="jsonOutput" rows="10" readonly></textarea>
+        <button id="downloadJsonBtn" type="button">Download JSON</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
